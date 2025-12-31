@@ -1,0 +1,4 @@
+1 - fix type in multi file : add type after import.
+2 - create hooks.
+3 - fix import in filterbutton by import filterSlice and apply filterSlice.actions.setFilter(filter.value) in params of dispatch.
+4 - fix store file  : empty reducer object for store configuration et need import the filter reducer

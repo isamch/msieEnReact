@@ -21,31 +21,44 @@ const fetchTodos = (): Promise<Todo[]> => {
 // Hook pour récupérer les todos
 export const useTodos = () => {
   const [todos, setTodos] = useState<Todo[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     fetchTodos().then((data) => {
       setTodos(data);
-      setIsLoading(false);
     });
   }, []);
 
-  return { todos, isLoading };
+  return todos;
 };
 
 // Hook pour ajouter un todo
 export const useAddTodo = (itemTodo: Todo) => {
-  initialTodos.push(itemTodo)
-  return initialTodos;
+  const [todos, setTodos] = useState<Todo[]>([]);
+
+  useEffect(() => {
+    fetchTodos().then((data) => {
+      data.push(itemTodo)
+      setTodos(data);
+    });
+  }, []);
+
+  return todos;
 };
 
 // Hook pour basculer l'état completed d'un todo
-export const useToggleTodo = (id, completed) => {
+export const useToggleTodo = (id: string, completed: boolean) => {
 
-  initialTodos.map((item) => {
-    if (item.id == id) {
-      item.completed = completed;
-    }
-  });
-  return initialTodos;
+  const [todos, setTodos] = useState<Todo[]>([]);
+
+  useEffect(() => {
+    fetchTodos().then((data) => {
+      data.map((item) => {
+        if (item.id == id) {
+          item.completed = completed;
+        }
+      });
+      setTodos(data);
+    });
+  }, []);
+  return todos;
 };
